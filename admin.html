@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | KAY_TEE Restaurant Registered Cars</title>
+<meta name="theme-color" content="#071a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071a17;--card:#0e2b26;--line:#21514a;--gold:#f0b84a;--coral:#ff7a3d;--cream:#f7f0e1;--mut:#9db9b2;--danger:#ff6b5b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.topbar{background:linear-gradient(90deg,var(--coral),var(--gold));color:#2a1500;text-align:center;padding:9px 12px;font-weight:700;font-size:13px;letter-spacing:.05em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid var(--line)}
+.logo{font:400 28px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em}
+.logo span{color:var(--gold)}
+@media (max-width:420px){.logo{font-size:22px}}
+nav small{color:var(--mut);font-weight:700;letter-spacing:.1em}
+.main{padding:32px 5% 48px;display:flex;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card.login{max-width:400px}
+h2{font:400 34px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 18px}
+.sub b{color:var(--gold);font-size:18px}
+input{width:100%;padding:13px 14px;margin:6px 0 14px;background:var(--bg);border:1px solid var(--line);color:var(--cream);border-radius:10px;font:16px "DM Sans",Arial,sans-serif}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.btn{padding:13px 20px;border:0;border-radius:12px;font:700 15px "DM Sans",Arial,sans-serif;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--coral));color:#2a1500}
+.btn:hover{filter:brightness(1.1)}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:9px 14px;font-size:14px}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:9px 14px;font-size:14px}
+.err{color:var(--danger);font-size:14px;min-height:22px;margin-top:8px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.car{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 16px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.car b{font-size:17px}
+.car small{color:var(--mut);font-size:14px}
+.car small a{color:var(--gold);text-decoration:none}
+.right{display:flex;align-items:center;gap:10px}
+.plate{background:#f4f1e8;color:#111;border:2px solid #111;border-radius:6px;padding:2px 12px;font:700 17px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;white-space:nowrap}
+.del{background:transparent;color:var(--danger);border:1px solid var(--danger);border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+.del:hover{background:var(--danger);color:#fff}
+.empty{color:var(--mut);padding:18px 0;text-align:center}
+[hidden]{display:none!important}
+footer{text-align:center;padding:26px 5%;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--gold);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="topbar">ADMIN ONLY &middot; KAY_TEE RESTAURANT</div>
+<nav><div class="logo">KAY_TEE <span>RESTAURANT</span></div><small>ADMIN</small></nav>
+
+<main class="main">
+  <section class="card login" id="loginBox">
+    <h2>Admin Login</h2>
+    <p class="sub">Sign in with your admin email and password.</p>
+    <form id="loginForm">
+      <input id="email" type="email" autocomplete="username" placeholder="Email" aria-label="Admin email">
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Admin password">
+      <button class="btn full" type="submit">Log in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card" id="app" hidden>
+    <h2>Registered Cars</h2>
+    <p class="sub">Live list. Total: <b id="count">0</b> cars. Updates automatically.</p>
+    <input id="search" type="search" placeholder="Search name, car or plate..." aria-label="Search cars">
+    <div class="bar">
+      <button class="btn ghost" id="csv" type="button">Download CSV</button>
+      <button class="btn danger" id="clearAll" type="button">Clear all cars</button>
+      <button class="btn ghost" id="logout" type="button">Log out</button>
+    </div>
+    <p class="err" id="appErr" role="alert"></p>
+    <div id="list" style="margin-top:14px">Loading...</div>
+  </section>
+</main>
+
+<footer>
+  <strong>KAY_TEE RESTAURANT</strong> &middot; Glen Lorne, Harare<br>
+  Table bookings: <a href="tel:+263781221318">078 122 1318</a>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* Use the SAME Firebase settings you put in index.html. */
+const firebaseConfig = {
+  apiKey: "AIzaSyC9yHvdcWS9VhsNsUz1kyGLFRxdWQM6WIQ",
+  authDomain: "kay-tee75.firebaseapp.com",
+  databaseURL: "https://kay-tee75-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "kay-tee75",
+  appId: "1:514321645673:web:aa510744a7ff8b9d8862f8"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const configured = !Object.values(firebaseConfig).some(v => v.includes("PASTE"));
+const app = configured ? initializeApp(firebaseConfig) : null;
+const db = app ? getDatabase(app) : null;
+const auth = app ? getAuth(app) : null;
+let stop = null;
+
+let allCars = [];
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!auth) { $("loginErr").textContent = "Setup needed: add your Firebase settings in this file."; return; }
+  $("loginErr").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); $("pass").value = ""; }
+  catch (err) { console.error(err); $("loginErr").textContent = "Wrong email or password."; }
+});
+
+if (auth) onAuthStateChanged(auth, user => {
+  $("loginBox").hidden = !!user;
+  $("app").hidden = !user;
+  if (stop) { stop(); stop = null; }
+  allCars = [];
+  if (user) start();
+});
+
+$("logout").addEventListener("click", () => signOut(auth));
+
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const rows = allCars.filter(c => [c.name, c.make, c.model, c.reg, c.phone].join(" ").toLowerCase().includes(q));
+  $("count").textContent = allCars.length;
+  if (!rows.length) { $("list").innerHTML = '<p class="empty">' + (allCars.length ? "No cars match your search." : "No cars registered yet.") + "</p>"; return; }
+  $("list").innerHTML = rows.map(c =>
+    '<div class="car"><div><b>' + esc(c.make) + " " + esc(c.model) + "</b><br><small>" + esc(c.name) +
+    ' &middot; <a href="tel:' + esc(c.phone) + '">' + esc(c.phone) + "</a></small></div>" +
+    '<div class="right"><span class="plate">' + esc(c.reg) + '</span><button class="del" data-id="' + esc(c.id) + '" aria-label="Delete ' + esc(c.reg) + '">Delete</button></div></div>'
+  ).join("");
+}
+
+function start() {
+  if (!db) { $("list").innerHTML = ""; $("appErr").textContent = "Setup needed: add your Firebase settings in this file."; return; }
+  stop = onValue(ref(db, "cars"), snap => {
+    const val = snap.val() || {};
+    allCars = Object.entries(val).map(([id, c]) => ({ id, ...c })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    $("appErr").textContent = "";
+    render();
+  }, err => {
+    console.error(err);
+    $("list").innerHTML = "";
+    $("appErr").textContent = "Could not load cars. Check your Firebase settings and database rules.";
+  });
+}
+
+$("search").addEventListener("input", render);
+
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest(".del");
+  if (!b || !confirm("Delete this car?")) return;
+  try { await remove(ref(db, "cars/" + b.dataset.id)); } catch (err) { console.error(err); $("appErr").textContent = "Delete failed. Check your database rules."; }
+});
+
+$("clearAll").addEventListener("click", async () => {
+  if (prompt("This deletes EVERY registered car. Type DELETE to confirm.") !== "DELETE") return;
+  try { await remove(ref(db, "cars")); } catch (err) { console.error(err); $("appErr").textContent = "Could not clear. Check your database rules."; }
+});
+
+$("csv").addEventListener("click", () => {
+  if (!allCars.length) { $("appErr").textContent = "There are no cars to download yet."; return; }
+  const cell = v => { let s = String(v == null ? "" : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const lines = [["Name", "Make", "Model", "Reg", "WhatsApp"].join(",")]
+    .concat(allCars.map(c => [c.name, c.make, c.model, c.reg, c.phone].map(cell).join(",")));
+  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "kay-tee-restaurant-cars.csv"; a.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
